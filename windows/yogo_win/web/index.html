@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="YOGO 75 PRO AI 控制台（Windows 本地 Web 控制台）">
+  <title>YOGO 75 PRO · AI 控制台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2036%2036'%3E%3Crect%20width='36'%20height='36'%20rx='9'%20fill='%230b1020'/%3E%3Cg%20fill='%23a78bfa'%3E%3Ccircle%20cx='9'%20cy='9'%20r='3'/%3E%3Ccircle%20cx='18'%20cy='9'%20r='3'/%3E%3Ccircle%20cx='27'%20cy='9'%20r='3'/%3E%3Ccircle%20cx='9'%20cy='18'%20r='3'/%3E%3Ccircle%20cx='18'%20cy='18'%20r='3'%20fill='%2367e8f9'/%3E%3Ccircle%20cx='27'%20cy='18'%20r='3'/%3E%3Ccircle%20cx='9'%20cy='27'%20r='3'/%3E%3Ccircle%20cx='18'%20cy='27'%20r='3'/%3E%3Ccircle%20cx='27'%20cy='27'%20r='3'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#view" data-i18n="skip">跳到主要内容</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="22" height="22" focusable="false">
+            <defs>
+              <linearGradient id="yogo-brand-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#c4b5fd"></stop>
+                <stop offset="0.55" stop-color="#8b9cff"></stop>
+                <stop offset="1" stop-color="#67e8f9"></stop>
+              </linearGradient>
+            </defs>
+            <g fill="url(#yogo-brand-grad)">
+              <circle cx="8" cy="8" r="3"></circle>
+              <circle cx="18" cy="8" r="3"></circle>
+              <circle cx="28" cy="8" r="3"></circle>
+              <circle cx="8" cy="18" r="3"></circle>
+              <circle cx="18" cy="18" r="3"></circle>
+              <circle cx="28" cy="18" r="3"></circle>
+              <circle cx="8" cy="28" r="3"></circle>
+              <circle cx="18" cy="28" r="3"></circle>
+              <circle cx="28" cy="28" r="3"></circle>
+            </g>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">YOGO 75 PRO</span>
+          <span class="brand-sub" data-i18n="brand.sub">AI 控制台</span>
+        </span>
+      </div>
+
+      <nav class="nav" id="nav" aria-label="主导航" data-i18n-aria="nav.label">
+        <button type="button" class="nav-btn" data-tab="overview">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg></span>
+          <span data-i18n="nav.overview">总览</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="lighting">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.7 4.8L17.5 9.5l-4.8 1.7L11 16l-1.7-4.8L4.5 9.5l4.8-1.7L11 3z"></path><path d="M18.5 14l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"></path></svg></span>
+          <span data-i18n="nav.lighting">灯效与自定义</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="sources">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"></circle><path d="M7.8 7.8a6 6 0 000 8.4M16.2 7.8a6 6 0 010 8.4M4.9 4.9a10 10 0 000 14.2M19.1 4.9a10 10 0 010 14.2"></path></svg></span>
+          <span data-i18n="nav.sources">AI 来源</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="keys">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"></path></svg></span>
+          <span data-i18n="nav.keys">按键联动</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="setup">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V4H6.5A2.5 2.5 0 004 6.5v13z"></path><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"></path></svg></span>
+          <span data-i18n="nav.setup">使用与集成</span>
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <span class="conn-pill checking" id="connPill" title="http://127.0.0.1:17575" data-i18n-title="conn.title">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="connText" data-i18n="conn.checking">连接中…</span>
+        </span>
+        <div class="lang-switch" role="group" aria-label="界面语言" data-i18n-aria="lang.label">
+          <button type="button" class="lang-btn" data-lang="zh" lang="zh-CN" aria-pressed="false">中</button>
+          <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="view" class="view" tabindex="-1">
+    <div class="loading-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <span data-i18n="loading.initial">正在连接本地 hub…</span>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span data-i18n="footer.local">本地运行 · 数据保存在本机</span>
+    <span id="footerRev"></span>
+  </footer>
+
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div class="noscript">此控制台需要启用 JavaScript。 / This console requires JavaScript.</div>
+  </noscript>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

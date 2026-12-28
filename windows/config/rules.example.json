@@ -1,0 +1,188 @@
+{
+  "antigravityBundleIDs": [
+    "com.google.antigravity",
+    "com.electron.antigravity-manager"
+  ],
+  "codexBundleIDs": [
+    "com.openai.codex"
+  ],
+  "topKeyCode": 103,
+  "bottomKeyCode": 105,
+  "topAction": "voice",
+  "bottomAction": "smart_send_or_stop",
+  "nonTargetSideKeyRestore": true,
+  "rotaryDebounceMs": 95,
+  "menuOpenDelayMs": 130,
+  "menuOpenGuardMs": 280,
+  "autoClosePopoverMs": 1500,
+  "maxDepth": 65,
+  "maxNodes": 12000,
+  "approveExact": [
+    "批准",
+    "允许",
+    "允许一次",
+    "继续",
+    "同意",
+    "运行",
+    "执行",
+    "确定",
+    "确认",
+    "proceed",
+    "allow",
+    "allow once",
+    "approve",
+    "accept",
+    "accept all",
+    "run",
+    "confirm",
+    "yes"
+  ],
+  "approveContains": [
+    "allow",
+    "approve",
+    "proceed",
+    "accept",
+    "允许",
+    "批准",
+    "继续"
+  ],
+  "approveExclude": [
+    "始终允许",
+    "总是允许",
+    "always allow",
+    "always approve",
+    "拒绝",
+    "不允许",
+    "取消",
+    "停止",
+    "reject",
+    "reject all",
+    "deny",
+    "decline",
+    "cancel",
+    "stop",
+    "dismiss",
+    "continue as a new conversation",
+    "show in main conversation",
+    "undo",
+    "copy",
+    "review",
+    "running"
+  ],
+  "rejectExact": [
+    "拒绝",
+    "不允许",
+    "取消",
+    "停止",
+    "reject",
+    "reject all",
+    "deny",
+    "decline",
+    "cancel",
+    "stop",
+    "dismiss"
+  ],
+  "rejectContains": [
+    "reject",
+    "deny",
+    "decline",
+    "拒绝",
+    "不允许"
+  ],
+  "tierPatterns": [
+    {
+      "tier": 0,
+      "tokens": ["low"],
+      "substrings": []
+    },
+    {
+      "tier": 1,
+      "tokens": ["medium", "med"],
+      "substrings": []
+    },
+    {
+      "tier": 2,
+      "tokens": ["high"],
+      "substrings": []
+    },
+    {
+      "tier": 3,
+      "tokens": ["extra", "xhigh"],
+      "substrings": ["extra high", "xhigh", "超高", "极高"]
+    }
+  ],
+  "allowModelPrefixInTierItems": false,
+  "useMouseClickFallback": false,
+  "closeMenuAfterSelect": {
+    "antigravity": false,
+    "codex": false
+  },
+  "webBrowserBundleIDs": [
+    "com.google.Chrome",
+    "com.citrolabs.ego.lite"
+  ],
+  "windows": {
+    "_readme": "Windows-only overrides. The macOS fields above are kept for compatibility; Windows ignores the AX-only ones. topKeys/bottomKeys accept single key names (F13, F14, PRTSC, VOLUME_UP, ...) and the Win+D chord. knobUpKey/knobDownKey/knobMuteKey are the physical keys the knob emits; knobUpKeys/knobDownKeys/knobMuteKeys are the chord sequences SENT when it is turned (empty list = do not intercept; Windows keeps system volume, which is the default because no reliable Windows reasoning-level shortcut could be verified). targets.<id>.exeNames extends which executables count as that AI target. targets.<id>.shortcuts maps actions to a chord or a chord list; null disables the action. aliases maps extra exe file names to a target id. browserExeNames lists executables allowed to use webFocus routing.",
+    "enabled": true,
+    "hubURL": "http://127.0.0.1:17575",
+    "pollIntervalMs": 1500,
+    "hubTimeoutMs": 500,
+    "webFocusTtlSec": 30,
+    "targets": {
+      "antigravity": {
+        "exeNames": ["Antigravity.exe", "Antigravity IDE.exe"],
+        "shortcuts": {
+          "voice": "Ctrl+M",
+          "send": "Enter",
+          "stop": "Esc",
+          "approve": "Alt+Enter",
+          "reject": "Alt+Shift+Backspace",
+          "cancel": "Ctrl+D",
+          "new_chat": "Ctrl+N",
+          "switch_chat": "Ctrl+K",
+          "toggle_sidebar": "Ctrl+B",
+          "side_question": null,
+          "toggle_model": "Ctrl+/"
+        }
+      },
+      "codex": {
+        "exeNames": ["Codex.exe", "Codex App.exe"],
+        "shortcuts": {
+          "voice": "Ctrl+M",
+          "send": "Enter",
+          "stop": "Esc",
+          "approve": null,
+          "reject": null,
+          "cancel": "Esc",
+          "new_chat": "Ctrl+N",
+          "switch_chat": "Ctrl+K",
+          "toggle_sidebar": "Ctrl+B",
+          "side_question": "Ctrl+E",
+          "toggle_model": "Ctrl+/"
+        }
+      }
+    },
+    "aliases": {},
+    "topKeys": ["F13", "Win+D"],
+    "bottomKeys": ["F14", "PRTSC"],
+    "knobUpKey": "VOLUME_UP",
+    "knobDownKey": "VOLUME_DOWN",
+    "knobMuteKey": "VOLUME_MUTE",
+    "knobUpKeys": [],
+    "knobDownKeys": [],
+    "knobMuteKeys": [],
+    "browserExeNames": [
+      "chrome.exe",
+      "msedge.exe",
+      "brave.exe",
+      "chromium.exe",
+      "vivaldi.exe",
+      "opera.exe",
+      "arc.exe",
+      "ego.exe",
+      "ego lite.exe",
+      "egolite.exe",
+      "ego_lite.exe"
+    ]
+  }
+}
